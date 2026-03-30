@@ -1,0 +1,58 @@
+spec_version: 1
+name: log_analysis_env
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000
+
+metadata:
+  title: "Production Log Analysis Environment"
+  description: >
+    A real-world RL environment where an AI agent learns to analyze
+    production server logs. The agent must identify error counts,
+    pinpoint the guilty service, and suggest actionable fixes.
+  author: ""
+  version: "1.0.0"
+  tags:
+    - log-analysis
+    - devops
+    - production
+    - real-world
+    - monitoring
+
+tasks:
+  - id: task1
+    name: "Count ERROR lines"
+    difficulty: easy
+    score_range: [0.0, 0.35]
+    description: "Count the number of [ERROR] lines in the server log"
+
+  - id: task2
+    name: "Identify guilty service"
+    difficulty: medium
+    score_range: [0.35, 0.65]
+    description: "Identify which service is generating the most errors"
+
+  - id: task3
+    name: "Suggest a fix"
+    difficulty: hard
+    score_range: [0.65, 1.0]
+    description: "Recommend a concrete action to resolve the root cause"
+
+observation_space:
+  log_text: "Raw server log text with INFO, WARN, and ERROR lines"
+  task_level: "Current task level (1=easy, 2=medium, 3=hard)"
+  task_question: "The question the agent must answer"
+  feedback: "Feedback on the agent's last answer"
+  all_tasks_done: "True when all 3 tasks are completed"
+
+action_space:
+  answer: "Agent's text answer to the current task question"
+
+reward:
+  min: 0.0
+  max: 1.0
+  description: >
+    Partial rewards given at each task level.
+    Task 1 correct = +0.35, Task 2 correct = +0.30, Task 3 correct = +0.35.
+    Partial credit available for near-correct answers.
